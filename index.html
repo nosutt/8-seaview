@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>8 Seaview Lane 7° or 10°</title>
+<meta name="description" content="Interactive 3D presentation of the 8 Seaview Lane house, with a switch that tilts the horizontal walnut railing slats between 7 and 10 degrees. The model turns by itself; drag to orbit, tap a railing to fly to it and see its bays, on-center post spacing and edge distances, and switch the laser scan on or off to see the railings on the scanned house. Sunny cloud sky, grey-blue house, walnut accents. Also: railing model viewer, point cloud viewer.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1d2326;--soft:#59646a;--wood:#8a3f24;--card:#fffffff0;--line:#1d232621}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:linear-gradient(#cfdde4,#eef2f2 62%,#e4e7e5);color:var(--ink);font:500 15px/1.4 Manrope,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none;cursor:grab}#gl:active{cursor:grabbing}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px}
+:focus-visible{outline:2px solid var(--wood);outline-offset:2px}
+header{position:fixed;left:max(24px,env(safe-area-inset-left));top:calc(16px + env(safe-area-inset-top));pointer-events:none;background:var(--card);border-radius:14px;padding:12px 18px 13px;box-shadow:0 4px 18px #1d23261a}
+h1{font-size:clamp(24px,3.4vw,38px);line-height:1.05;margin:0;font-weight:700;letter-spacing:-.02em}
+header p{margin:6px 0 0;color:var(--soft)}
+#deg{display:flex;align-items:center;gap:4px;margin-top:8px;pointer-events:auto}#deg span{margin-right:8px;color:var(--soft)}
+#deg button{min-width:58px;border-radius:10px;background:#1d232612;font-weight:700;font-size:16px}#deg button[aria-pressed=true]{background:var(--wood);color:#fff}
+#tags{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.tag{position:absolute;left:0;top:0;transition:opacity .25s;will-change:transform}
+.tag button{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;padding:6px 12px;border-radius:9px;background:var(--card);box-shadow:0 1px 2px #1d232626,0 6px 18px #1d23261a;text-align:center;pointer-events:auto;font-size:13.5px;line-height:1.35}
+.tag b{display:block;font-weight:700}
+.tag i{position:absolute;width:2px;margin-left:-1px;background:var(--wood)}
+.tag u{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--wood);box-shadow:0 0 0 4px #8a3f2440}
+.tag.on button{background:var(--wood);color:#fff}
+.tag.off{opacity:0}.tag.off button{pointer-events:none}
+.dim{position:absolute;left:0;top:0;padding:1px 8px;border-radius:7px;background:#fff;color:var(--wood);font-weight:700;font-size:16px;box-shadow:0 1px 6px #1d232640}.dim[hidden]{display:none}
+footer{position:fixed;left:0;right:0;bottom:0;padding:0 max(16px,env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:10px;align-items:center;pointer-events:none}
+footer>*{pointer-events:auto}
+#runs{background:var(--card);border-radius:26px;box-shadow:0 4px 18px #1d23261a;display:flex;gap:4px;max-width:100%;overflow-x:auto;scrollbar-width:none;padding:3px}
+#runs::-webkit-scrollbar{display:none}
+#runs button{flex:none;padding:0 11px;border-radius:22px;color:var(--ink);font-size:13.5px}
+#runs button:hover{background:#1d232612}#runs button[aria-pressed=true]{background:var(--wood);color:#fff}
+#bar{display:flex;flex-wrap:wrap;justify-content:center;background:var(--card);border-radius:14px;box-shadow:0 8px 28px #1d232624;padding:2px 6px}
+#bar button{display:flex;align-items:center;gap:9px;padding:0 12px;font-weight:600;font-size:14px}
+#bar s{width:32px;height:19px;border-radius:10px;background:#a9b3b7;position:relative;transition:background .2s}
+#bar s::after{content:"";position:absolute;width:15px;height:15px;left:2px;top:2px;border-radius:50%;background:#fff;transition:transform .2s}
+#bar [aria-checked=true] s{background:var(--wood)}#bar [aria-checked=true] s::after{transform:translateX(13px)}
+#msg{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--card);border-radius:12px;padding:14px 20px;width:min(300px,84vw);text-align:center;font-weight:600}
+#msg div{height:4px;border-radius:2px;background:var(--line);margin-top:10px;overflow:hidden}#msg em{display:block;height:100%;width:0;background:var(--wood)}
+#msg[hidden]{display:none}
+@media(max-width:640px){header{left:16px}.tag button{font-size:13px;padding:4px 9px}#bar{display:grid;grid-template-columns:repeat(4,1fr);align-self:stretch;padding:4px}#bar button{flex-direction:column;justify-content:center;padding:7px 2px;gap:4px;font-size:13px}}
+</style></head><body>
+<canvas id="gl" tabindex="0" aria-label="3D model of the house. Drag to orbit, scroll or pinch to zoom."></canvas>
+<div id="tags"></div>
+<header id="hd"><h1>8 Seaview Lane</h1><div id="deg" role="group" aria-label="Slat tilt"><span>Slat tilt</span><button id="d7" aria-pressed="true">7°</button><button id="d10" aria-pressed="false">10°</button></div></header>
+<footer><div id="runs" role="group" aria-label="Railing runs"></div>
+<div id="bar">
+<button id="tRot" role="switch" aria-checked="true"><s></s>Auto rotate</button>
+<button id="tScan" role="switch" aria-checked="false"><s></s>Scan</button>
+<button id="tHouse" role="switch" aria-checked="true"><s></s>House</button>
+<button id="tTags" role="switch" aria-checked="true"><s></s>Tags</button>
+</div></footer>
+<div id="msg" role="status"><span>Loading the model</span><div><em></em></div></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<script>addEventListener('error',e=>{if(!window.__v&&(e.message||(e.target&&e.target.tagName==='SCRIPT')))document.querySelector('#msg span').textContent='The 3D view could not start. Try reloading, or open the link in Safari or Chrome.'},true)</script>
+<script type="module" src="viewer.js"></script>
+</body></html>
