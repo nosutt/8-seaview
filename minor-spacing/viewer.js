@@ -4,7 +4,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 
 const $=i=>document.getElementById(i), V3=THREE.Vector3;
 const phone=Math.min(innerWidth,innerHeight)<600||matchMedia('(pointer:coarse)').matches;
-const SIZE={'data/model.json':2332610,'data/scan-a.json':3688332,'data/scan-b.json':7428557};
+const SIZE={'data/model.json':2258590,'data/scan-a.json':3688332,'data/scan-b.json':7428557};
 
 const R=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true,alpha:true});
 R.toneMapping=THREE.NeutralToneMapping; R.toneMappingExposure=1.06;
@@ -135,13 +135,6 @@ function drawTags(now){
     t.i.style.top=Math.min(0,t.sy)+'px'; t.i.style.height=Math.abs(t.sy)+'px'}}
 document.fonts?.ready.then(()=>{TAGS.forEach(t=>t.w=t.h=undefined);dirty=true});
 
-// ---------- slat tilt: the model is built at 10 degrees and carries the 7 degree position as a morph
-const morphs=rails.filter(o=>o.morphTargetInfluences?.length); let deg=10,tilt=null;
-const setMorph=k=>morphs.forEach(o=>o.morphTargetInfluences[0]=k);
-function setDeg(d){ if(d!==deg){tilt={a:deg===7?1:0,b:d===7?1:0,s:performance.now()}; deg=d}
-  $('d7').setAttribute('aria-pressed',d===7); $('d10').setAttribute('aria-pressed',d===10); dirty=true}
-setMorph(0); $('d7').onclick=()=>setDeg(7); $('d10').onclick=()=>setDeg(10); setDeg(10);
-
 // ---------- camera
 let fly=null, idle=0;
 const home=()=>{const a=cam.aspect,d=a<.8?84:a<1.2?50:39; return{p:new V3(mid.x-.38*d,mid.y+.2*d,mid.z+.9*d),t:new V3(1.2,a<.8?1:1.7,2.5)}};
@@ -187,7 +180,6 @@ function frame(now){
   requestAnimationFrame(frame); const ms=now-last,dt=Math.min(.05,ms/1000); last=now; C.dampingFactor=1-Math.pow(.93,Math.min(ms,500)/16.7);
   if(sweep){sweep.t=Math.min(1,sweep.t+dt/1.9); const k=sweep.t*sweep.t*(3-2*sweep.t),y=sweep.from+(sweep.to-sweep.from)*k; U.h.value=y; cut.constant=-y;
     if(sweep.t===1){sweep=null; cut.constant=50; if(!st.scan)scan.visible=false; house.forEach(o=>o.visible=st.house); R.shadowMap.needsUpdate=true} dirty=true}
-  if(tilt){const k=Math.min(1,(now-tilt.s)/600),e=k*k*(3-2*k); setMorph(tilt.a+(tilt.b-tilt.a)*e); if(k===1){tilt=null;R.shadowMap.needsUpdate=true} dirty=true}
   if(fly){let k=Math.min(1,(now-fly.s)/fly.ms); if(k===1)idle=0; k=k<.5?4*k*k*k:1-Math.pow(2-2*k,3)/2;
     C.target.lerpVectors(fly.t0,fly.t,k);
     const a=new THREE.Spherical().setFromVector3(fly.p0.clone().sub(fly.t0)),b=new THREE.Spherical().setFromVector3(fly.p.clone().sub(fly.t)); let dth=b.theta-a.theta; dth-=Math.round(dth/(2*Math.PI))*2*Math.PI;
@@ -197,4 +189,4 @@ function frame(now){
   if(moving){ if(sharp&&lv>1){sharp=false;size()} still=now; dirty=false; cam.updateMatrixWorld(); drawTags(now); R.render(S,cam)}
   else if(!sharp&&now-still>350){sharp=true; size(); dirty=false; R.render(S,cam)} }
 msg(''); sync(); requestAnimationFrame(frame);
-window.__v={setLevel,get lv(){return lv},R,setDeg,morphs,st,cam,C,TAGS,pick,setScan,setHouse,home,get sweep(){return sweep},set dirty(v){dirty=v}};
+window.__v={setLevel,get lv(){return lv},R,st,cam,C,TAGS,pick,setScan,setHouse,home,get sweep(){return sweep},set dirty(v){dirty=v}};

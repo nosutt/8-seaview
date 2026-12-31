@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>8 Seaview Lane new minor spacing</title>
-<meta name="description" content="Interactive 3D presentation of the 8 Seaview Lane house, with new spacing for the minor railing posts on the second and third floors and a switch that tilts the walnut slats between 7 and 10 degrees. The model turns by itself; drag to orbit, tap a railing to fly to it and see its bays, on-center post spacing and edge distances, and switch the laser scan on or off to see the railings on the scanned house. Sunny cloud sky, grey-blue house, walnut accents. Also: railing model viewer, point cloud viewer.">
+<meta name="description" content="Interactive 3D presentation of the 8 Seaview Lane house, with new spacing for the minor railing posts on the second and third floors and the walnut slats tilted 10 degrees. The model turns by itself; drag to orbit, tap a railing to fly to it and see its bays, on-center post spacing and edge distances, and switch the laser scan on or off to see the railings on the scanned house. Sunny cloud sky, grey-blue house, walnut accents. Also: railing model viewer, point cloud viewer.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&display=swap">
 <style>
@@ -15,8 +15,6 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-he
 header{position:fixed;left:max(24px,env(safe-area-inset-left));top:calc(16px + env(safe-area-inset-top));pointer-events:none;background:var(--card);border-radius:14px;padding:12px 18px 13px;box-shadow:0 4px 18px #1d23261a}
 h1{font-size:clamp(24px,3.4vw,38px);line-height:1.05;margin:0;font-weight:700;letter-spacing:-.02em}
 header p{margin:6px 0 0;color:var(--soft)}
-#deg{display:flex;align-items:center;gap:4px;margin-top:8px;pointer-events:auto}#deg span{margin-right:8px;color:var(--soft)}
-#deg button{min-width:58px;border-radius:10px;background:#1d232612;font-weight:700;font-size:16px}#deg button[aria-pressed=true]{background:var(--wood);color:#fff}
 #tags{position:fixed;inset:0;overflow:hidden;pointer-events:none}
 .tag{position:absolute;left:0;top:0;transition:opacity .25s;will-change:transform}
 .tag button{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;padding:6px 12px;border-radius:9px;background:var(--card);box-shadow:0 1px 2px #1d232626,0 6px 18px #1d23261a;text-align:center;pointer-events:auto;font-size:13.5px;line-height:1.35}
@@ -45,7 +43,7 @@ footer>*{pointer-events:auto}
 </style></head><body>
 <canvas id="gl" tabindex="0" aria-label="3D model of the house. Drag to orbit, scroll or pinch to zoom."></canvas>
 <div id="tags"></div>
-<header id="hd"><h1>8 Seaview Lane</h1><div id="deg" role="group" aria-label="Slat tilt"><span>Slat tilt</span><button id="d7" aria-pressed="false">7°</button><button id="d10" aria-pressed="true">10°</button></div></header>
+<header id="hd"><h1>8 Seaview Lane</h1><p id="sub">Railing layout, slats at 10°</p></header>
 <footer><div id="runs" role="group" aria-label="Railing runs"></div>
 <div id="bar">
 <button id="tRot" role="switch" aria-checked="true"><s></s>Auto rotate</button>
