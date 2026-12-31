@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>8 Seaview Lane new minor spacing</title>
-<meta name="description" content="Interactive 3D presentation of the 8 Seaview Lane house, with new spacing for the minor railing posts on the second and third floors and the walnut slats tilted 10 degrees. The model turns by itself; drag to orbit, tap a railing to fly to it and see its bays, on-center post spacing and edge distances, and switch the laser scan on or off to see the railings on the scanned house. Sunny cloud sky, grey-blue house, walnut accents. Also: railing model viewer, point cloud viewer.">
+<meta name="description" content="Interactive 3D presentation of the 8 Seaview Lane house, with new spacing for the minor railing posts on the second and third floors and the walnut slats tilted 10 degrees. The model turns by itself; drag to orbit, tap any spot to zoom in on it and circle it, tap a railing to fly to it and see its bays, on-center post spacing and edge distances, and switch the laser scan on or off to see the railings on the scanned house. Sunny cloud sky, grey-blue house, walnut accents. Also: railing model viewer, point cloud viewer.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&display=swap">
 <style>
@@ -36,23 +36,27 @@ footer>*{pointer-events:auto}
 #bar s{width:32px;height:19px;border-radius:10px;background:#a9b3b7;position:relative;transition:background .2s}
 #bar s::after{content:"";position:absolute;width:15px;height:15px;left:2px;top:2px;border-radius:50%;background:#fff;transition:transform .2s}
 #bar [aria-checked=true] s{background:var(--wood)}#bar [aria-checked=true] s::after{transform:translateX(13px)}
+#toast{position:fixed;left:50%;bottom:calc(136px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1d2326e6;color:#fff;border-radius:10px;padding:10px 16px;font-size:14px;width:max-content;max-width:88vw;text-align:center;pointer-events:none}#toast[hidden]{display:none}
+#bar #tBack{background:var(--wood);color:#fff;border-radius:12px;margin:3px 6px 3px 0}#bar #tBack[hidden]{display:none}
 #msg{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--card);border-radius:12px;padding:14px 20px;width:min(300px,84vw);text-align:center;font-weight:600}
 #msg div{height:4px;border-radius:2px;background:var(--line);margin-top:10px;overflow:hidden}#msg em{display:block;height:100%;width:0;background:var(--wood)}
 #msg[hidden]{display:none}
-@media(max-width:640px){header{left:16px}.tag button{font-size:13px;padding:4px 9px}#bar{display:grid;grid-template-columns:repeat(4,1fr);align-self:stretch;padding:4px}#bar button{flex-direction:column;justify-content:center;padding:7px 2px;gap:4px;font-size:13px}}
+@media(max-width:640px){#toast{bottom:calc(172px + env(safe-area-inset-bottom))}header{left:16px}.tag button{font-size:13px;padding:4px 9px}#bar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;align-self:stretch;padding:4px}#bar button{flex-direction:column;justify-content:center;padding:7px 2px;gap:4px;font-size:13px}}
 </style></head><body>
 <canvas id="gl" tabindex="0" aria-label="3D model of the house. Drag to orbit, scroll or pinch to zoom."></canvas>
 <div id="tags"></div>
-<header id="hd"><h1>8 Seaview Lane</h1><p id="sub">Railing layout, slats at 10°</p></header>
+<header id="hd"><h1>8 Seaview Lane</h1><p id="sub">Slats at 10°. Tap any spot to zoom in.</p></header>
 <footer><div id="runs" role="group" aria-label="Railing runs"></div>
 <div id="bar">
-<button id="tRot" role="switch" aria-checked="true"><s></s>Auto rotate</button>
+<button id="tBack" hidden><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M7 2.5 1.8 8 7 13.5M2 8h12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Whole house</button>
+<button id="tRot" role="switch" aria-checked="true"><s></s>Rotate</button>
 <button id="tScan" role="switch" aria-checked="false"><s></s>Scan</button>
 <button id="tHouse" role="switch" aria-checked="true"><s></s>House</button>
 <button id="tTags" role="switch" aria-checked="true"><s></s>Tags</button>
 </div></footer>
+<div id="toast" role="status" hidden></div>
 <div id="msg" role="status"><span>Loading the model</span><div><em></em></div></div>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.9.1/build/index.module.js"}}</script>
 <script>addEventListener('error',e=>{if(!window.__v&&(e.message||(e.target&&e.target.tagName==='SCRIPT')))document.querySelector('#msg span').textContent='The 3D view could not start. Try reloading, or open the link in Safari or Chrome.'},true)</script>
 <script type="module" src="viewer.js"></script>
 </body></html>
